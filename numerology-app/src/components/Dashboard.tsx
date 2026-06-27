@@ -69,8 +69,15 @@ export default function Dashboard({ result, name, onReset }: Props) {
         return <DiagnosticCenter diagnoses={result.diagnoses} />;
       case 'remedies':
         return <RemedyHub diagnoses={result.diagnoses} />;
-      case 'name':
-        return <NameAnalysisView nameAnalysis={result.nameAnalysis} />;
+        case 'name':
+          return (
+            <NameAnalysisView 
+              nameAnalysis={result.nameAnalysis} 
+              initialName={name} 
+              driverNumber={result.driverNumber} 
+              conductorNumber={result.conductorNumber} 
+            />
+          );
     }
   };
 
