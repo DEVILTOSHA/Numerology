@@ -100,7 +100,7 @@ const chaldeanMap: Record<string, number> = {
   f: 8, p: 8,
 };
 
-function calcChaldeanName(name: string): { letters: LetterValue[]; total: number; number: number } {
+export function calcChaldeanName(name: string): { letters: LetterValue[]; total: number; number: number } {
   const cleaned = name.replace(/[^a-zA-Z]/g, '').toLowerCase();
   const letters: LetterValue[] = [];
   let total = 0;
@@ -355,8 +355,8 @@ export function calculateNumerology(data: BirthData): NumerologyResult {
   const conductorNumber = calcConductor(data.day, data.month, data.year);
   const kuaNumber = calcKua(data.year, data.gender);
   const loShuGrid = calcLoShuGrid(data.day, data.month, data.year);
-  const presentNumbers = Object.entries(loShuGrid).filter(([_, v]) => v.present).map(([k]) => parseInt(k));
-  const missingNumbers = Object.entries(loShuGrid).filter(([_, v]) => !v.present).map(([k]) => parseInt(k));
+  const presentNumbers = Object.entries(loShuGrid).filter(([, v]) => v.present).map(([k]) => parseInt(k));
+  const missingNumbers = Object.entries(loShuGrid).filter(([, v]) => !v.present).map(([k]) => parseInt(k));
 
   const planeAnalyses: PlaneAnalysis[] = planeConfigs.map(pc => {
     const { count, status } = getPlaneStatus(loShuGrid, pc.numbers);
